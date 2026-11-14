@@ -14,7 +14,6 @@ module com.jwebmp.plugins.security.localstorage {
 
     provides com.jwebmp.core.services.IPageConfigurator with LocalStoragePageConfigurator;
     provides com.guicedee.client.services.websocket.IWebSocketMessageReceiver with LocalStorageWSMessageReceiver;
-    provides com.guicedee.client.services.config.IGuiceScanModuleInclusions with LocalStorageInclusionModule;
     provides com.guicedee.client.services.lifecycle.IGuiceModule with LocalStorageSecurityBinder;
     provides AjaxCallIntercepter with LocalStorageInterceptor;
 
@@ -23,4 +22,8 @@ module com.jwebmp.plugins.security.localstorage {
 
     exports com.jwebmp.plugins.security.localstorage.implementations;
     opens com.jwebmp.plugins.security.localstorage.implementations to com.google.guice, com.jwebmp.core, tools.jackson.databind, com.jwebmp.core.angular;
+
+    provides com.guicedee.client.services.config.IGuiceScanModuleExclusions with com.jwebmp.plugins.security.localstorage.implementations.LocalStorageExclusionModule;
+
+    provides com.guicedee.client.services.config.IGuiceScanJarExclusions with com.jwebmp.plugins.security.localstorage.implementations.LocalStorageExclusionModule;
 }
