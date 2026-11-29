@@ -5,19 +5,16 @@ import com.google.inject.*;
 
 import java.util.*;
 
-public class LocalStorageProvider implements Provider<UUID>
-{
-	@Inject
-	private LocalStorageStringProvider stringProvider;
-	
-	@Override
-	public UUID get()
-	{
-		String result = stringProvider.get();
-		if (Strings.isNullOrEmpty(result))
-		{
-			return null;
-		}
-		return UUID.fromString(stringProvider.get());
-	}
+public class LocalStorageProvider implements Provider<UUID> {
+    @Inject
+    private LocalStorageStringProvider stringProvider;
+
+    @Override
+    public UUID get() {
+        String result = stringProvider.get();
+        if (Strings.isNullOrEmpty(result)) {
+            return null;
+        }
+        return UUID.fromString(stringProvider.get());
+    }
 }

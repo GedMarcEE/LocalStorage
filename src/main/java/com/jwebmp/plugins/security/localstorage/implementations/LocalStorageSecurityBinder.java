@@ -8,21 +8,17 @@ import com.guicedee.client.scopes.CallScope;
 
 import java.util.UUID;
 
-public class LocalStorageSecurityBinder extends PrivateModule implements IGuiceModule<LocalStorageSecurityBinder>
-{
-	@Override
-	protected void configure()
-	{
-		Key<UUID> localstoragekey = Key.get(UUID.class, Names.named("localstorage"));
-		bind(localstoragekey).toProvider(LocalStorageProvider.class)
-		                     .in(CallScope.class);
-		
-		expose(localstoragekey);
-		
-		Key<String> localstoragekeyString = Key.get(String.class, Names.named("localstorage"));
-		bind(localstoragekeyString).toProvider(LocalStorageStringProvider.class)
-		                           .in(CallScope.class);
-		
-		expose(localstoragekeyString);
-	}
+public class LocalStorageSecurityBinder extends PrivateModule implements IGuiceModule<LocalStorageSecurityBinder> {
+    @Override
+    protected void configure() {
+        Key<UUID> localstoragekey = Key.get(UUID.class, Names.named("localstorage"));
+        bind(localstoragekey).toProvider(LocalStorageProvider.class).in(CallScope.class);
+
+        expose(localstoragekey);
+
+        Key<String> localstoragekeyString = Key.get(String.class, Names.named("localstorage"));
+        bind(localstoragekeyString).toProvider(LocalStorageStringProvider.class).in(CallScope.class);
+
+        expose(localstoragekeyString);
+    }
 }
