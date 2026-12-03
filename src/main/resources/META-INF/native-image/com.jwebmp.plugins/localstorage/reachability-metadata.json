@@ -1,0 +1,27 @@
+{
+  "reflection": [
+    {
+      "type": "com.jwebmp.plugins.security.localstorage.implementations.LocalStorageProvider",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ],
+      "fields": [
+        {
+          "name": "stringProvider"
+        }
+      ]
+    },
+    {
+      "type": "com.jwebmp.plugins.security.localstorage.implementations.LocalStorageStringProvider",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    }
+  ]
+}
